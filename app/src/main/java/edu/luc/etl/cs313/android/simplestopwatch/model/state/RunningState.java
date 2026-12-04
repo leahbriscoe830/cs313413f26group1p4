@@ -24,8 +24,11 @@ class RunningState implements StopwatchState {
     public void onTick() {
         if (sm.getTime() > 1) {
             sm.actionDec();
+        } else {
+            sm.actionDec(); // last second: time becomes 0
+            sm.actionBeep();
+            sm.toAlarmingState(); // keep clock running because ticks drive the alarm beeps
         }
-        // else: time == 1 -> Alarm
     }
 
     @Override

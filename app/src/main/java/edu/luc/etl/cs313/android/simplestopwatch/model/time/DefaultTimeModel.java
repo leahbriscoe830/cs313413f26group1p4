@@ -9,7 +9,7 @@ public class DefaultTimeModel implements TimeModel {
 
     private int runningTime = 0; // remaining secs shown on display
 
-    private int tickCount = 0; // ticks since last click (used for 3 sec timeout
+    private int tickCount = 0; // ticks since last click (used for 3 sec timeout)
 
     @Override
     public void resetRuntime() {
