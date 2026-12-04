@@ -115,45 +115,6 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
         }
     }
 
-    private MediaPlayer alarmPlayer;
 
-    @Override
-    public void onAlarmStart() {
-        runOnUiThread(() -> {
-            if (alarmPlayer != null) return;
-            final Uri uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
-            alarmPlayer = new MediaPlayer();
-            try {
-                alarmPlayer.setDataSource(getApplicationContext(), uri);
-                alarmPlayer.setAudioAttributes(new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ALARM)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build());
-                alarmPlayer.setLooping(true);
-                alarmPlayer.prepare();
-                alarmPlayer.start();
-            } catch (final IOException ex) {
-                throw new RuntimeException(ex);
-            }
-        });
-    }
-
-    @Override
-    public void onAlarmStop() {
-        runOnUiThread(this::releaseAlarm);
-    }
-
-    private void releaseAlarm() {
-        if (alarmPlayer == null) return;
-        alarmPlayer.stop();
-        alarmPlayer.release();
-        alarmPlayer = null;
-    }
-
-    @Override
-    protected void onDestroy() {
-        releaseAlarm();
-        super.onDestroy();
-    }
 
 }

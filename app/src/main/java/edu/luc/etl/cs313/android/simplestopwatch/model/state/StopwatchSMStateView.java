@@ -25,7 +25,6 @@ interface StopwatchSMStateView {
     void actionStop();
     void actionRestartClock();
     void actionBeep();
-    void actionAlarm();
     boolean isTimerZero();
     void actionUpdateView();
     int getTime();
