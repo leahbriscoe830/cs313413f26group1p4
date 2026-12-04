@@ -9,7 +9,7 @@ public class DefaultTimeModel implements TimeModel {
 
     private int runningTime = 0;
 
-    private int lapTime = -1;
+    private int tickCount = 0;
 
     @Override
     public void resetRuntime() {
@@ -29,13 +29,8 @@ public class DefaultTimeModel implements TimeModel {
         return runningTime;
     }
 
-    @Override
-    public void setLaptime() {
-        lapTime = runningTime;
-    }
+    @Override public void resetTicks()   { tickCount = 0; }
+    @Override public void incTicks()     { tickCount++; }
+    @Override public int  getTicks()     { return tickCount; }
 
-    @Override
-    public int getLaptime() {
-        return lapTime;
-    }
 }
