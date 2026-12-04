@@ -13,6 +13,12 @@ import edu.luc.etl.cs313.android.simplestopwatch.common.Constants;
 import edu.luc.etl.cs313.android.simplestopwatch.common.StopwatchModelListener;
 import edu.luc.etl.cs313.android.simplestopwatch.model.ConcreteStopwatchModelFacade;
 import edu.luc.etl.cs313.android.simplestopwatch.model.StopwatchModelFacade;
+import android.content.Context;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import android.media.RingtoneManager;
+import android.net.Uri;
+import java.io.IOException;
 
 /**
  * A thin adapter component for the stopwatch.
@@ -64,9 +70,8 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
     public void onTimeUpdate(final int time) {
         // UI adapter responsibility to schedule incoming events on UI thread
         runOnUiThread(() -> {
-            final TextView tvS = findViewById(R.id.seconds);
-            final var locale = Locale.getDefault();
-            tvS.setText(String.format(locale,"%02d", time % Constants.SEC_PER_MIN));
+            final TextView display = findViewById(R.id.timeDisplay);
+            display.setText(String.format(Locale.getDefault(), "%02d", time));
         });
     }
 
