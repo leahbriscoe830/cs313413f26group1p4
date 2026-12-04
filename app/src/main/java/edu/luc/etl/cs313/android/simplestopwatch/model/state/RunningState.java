@@ -13,18 +13,16 @@ class RunningState implements StopwatchState {
     @Override
     public void onButtonClick() {
         sm.actionStop();
+        sm.actionReset();
         sm.toStoppedState();
     }
 
     @Override
     public void onTick() {
-        sm.toRunningState();
-        sm.actionDec();
-        if (sm.isTimerZero()) {
-            sm.actionStop();
-            sm.toAlarmingState();
-            sm.actionAlarm();
+        if (sm.getTime() > 1) {
+            sm.actionDec();
         }
+        // else: time == 1 -> Alarm (partner's branch)
     }
 
     @Override

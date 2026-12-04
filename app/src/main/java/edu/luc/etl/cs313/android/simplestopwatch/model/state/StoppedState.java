@@ -12,8 +12,10 @@ class StoppedState implements StopwatchState {
 
     @Override
     public void onButtonClick() {
+        sm.actionInc();
+        sm.actionResetTicks();
         sm.actionStart();
-        sm.toRunningState();
+        sm.toIncrementingState();
     }
 
     @Override
