@@ -22,6 +22,9 @@ public class DefaultTimeModel implements TimeModel {
     }
 
     @Override
+    public void decRuntime() {}
+
+    @Override
     public int getRuntime() {
         return runningTime;
     }

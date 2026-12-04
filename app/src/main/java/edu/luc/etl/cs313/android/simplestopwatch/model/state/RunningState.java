@@ -24,8 +24,13 @@ class RunningState implements StopwatchState {
 
     @Override
     public void onTick() {
-        sm.actionInc();
         sm.toRunningState();
+        sm.actionDec();
+        if (sm.isTimerZero()) {
+            sm.actionStop();
+            sm.toAlarmingState();
+            sm.actionAlarm();
+        }
     }
 
     @Override

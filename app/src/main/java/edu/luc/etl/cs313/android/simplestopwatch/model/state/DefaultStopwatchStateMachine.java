@@ -20,17 +20,14 @@ public class DefaultStopwatchStateMachine implements StopwatchStateMachine {
 
     private final ClockModel clockModel;
 
-    /**
-     * The internal state of this adapter component. Required for the State pattern.
-     */
     private StopwatchState state;
+
+    private StopwatchModelListener listener;
 
     protected void setState(final StopwatchState state) {
         this.state = state;
         listener.onStateUpdate(state.getId());
     }
-
-    private StopwatchModelListener listener;
 
     @Override
     public void setModelListener(final StopwatchModelListener listener) {
@@ -50,12 +47,14 @@ public class DefaultStopwatchStateMachine implements StopwatchStateMachine {
     // known states
     private final StopwatchState STOPPED     = new StoppedState(this);
     private final StopwatchState RUNNING     = new RunningState(this);
+    private final StopwatchState ALARMING     = new AlarmingState(this);
     private final StopwatchState LAP_RUNNING = new LapRunningState(this);
     private final StopwatchState LAP_STOPPED = new LapStoppedState(this);
 
     // transitions
     @Override public void toRunningState()    { setState(RUNNING); }
     @Override public void toStoppedState()    { setState(STOPPED); }
+    @Override public void toAlarmingState()    { setState(ALARMING); }
     @Override public void toLapRunningState() { setState(LAP_RUNNING); }
     @Override public void toLapStoppedState() { setState(LAP_STOPPED); }
 
@@ -66,5 +65,8 @@ public class DefaultStopwatchStateMachine implements StopwatchStateMachine {
     @Override public void actionStop()       { clockModel.stop(); }
     @Override public void actionLap()        { timeModel.setLaptime(); }
     @Override public void actionInc()        { timeModel.incRuntime(); actionUpdateView(); }
+    @Override public void actionDec()        { timeModel.decRuntime(); actionUpdateView(); }
+    @Override public void actionAlarm()      {}
+    @Override public boolean isTimerZero()   {return timeModel.getRuntime() == 0;}
     @Override public void actionUpdateView() { state.updateView(); }
 }
