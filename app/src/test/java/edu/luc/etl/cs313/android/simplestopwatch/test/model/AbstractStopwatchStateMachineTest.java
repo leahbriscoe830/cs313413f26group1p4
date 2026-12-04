@@ -76,7 +76,7 @@ public abstract class AbstractStopwatchStateMachineTest {
         assertTimeEquals(0);
         assertFalse(dependency.isStarted());
         // directly invoke the button press event handler methods
-        model.onStartStop();
+        model.onButtonClick();
         assertTrue(dependency.isStarted());
         onTickRepeat(5);
         assertTimeEquals(5);
@@ -94,7 +94,7 @@ public abstract class AbstractStopwatchStateMachineTest {
         assertTimeEquals(0);
         assertFalse(dependency.isStarted());
         // directly invoke the button press event handler methods
-        model.onStartStop();
+        model.onButtonClick();
         assertEquals(R.string.RUNNING, dependency.getState());
         assertTrue(dependency.isStarted());
         onTickRepeat(5);
@@ -104,7 +104,7 @@ public abstract class AbstractStopwatchStateMachineTest {
         assertTrue(dependency.isStarted());
         onTickRepeat(4);
         assertTimeEquals(5);
-        model.onStartStop();
+        model.onButtonClick();
         assertEquals(R.string.LAP_STOPPED, dependency.getState());
         assertFalse(dependency.isStarted());
         assertTimeEquals(5);

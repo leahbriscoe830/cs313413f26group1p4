@@ -39,13 +39,7 @@ public class ConcreteStopwatchModelFacade implements StopwatchModelFacade {
     }
 
     @Override
-    public void onStartStop() {
-        stateMachine.onStartStop();
+    public void onButtonClick() {
+        stateMachine.onButtonClick();
     }
-
-    @Override
-    public void onLapReset() {
-        stateMachine.onLapReset();
-    }
-
 }
