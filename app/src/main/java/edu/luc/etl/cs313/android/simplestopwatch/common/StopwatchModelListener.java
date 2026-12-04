@@ -11,4 +11,6 @@ public interface StopwatchModelListener {
     void onTimeUpdate(int timeValue);
     void onStateUpdate(int stateId);
     void onBeep();
+    void onAlarmStart();
+    void onAlarmStop();
 }
