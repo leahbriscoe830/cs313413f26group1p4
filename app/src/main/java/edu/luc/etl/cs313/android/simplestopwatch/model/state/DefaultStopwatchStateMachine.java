@@ -56,6 +56,7 @@ public class DefaultStopwatchStateMachine implements StopwatchStateMachine {
     @Override public void toIncrementingState() { setState(INCREMENTING); }
 
     // actions
+    // each forwards to the time model, clock model, or listener
     @Override public void actionInit()       { toStoppedState(); actionReset(); }
     @Override public void actionStart()      { clockModel.start(); }
     @Override public void actionStop()       { clockModel.stop(); }
@@ -66,7 +67,9 @@ public class DefaultStopwatchStateMachine implements StopwatchStateMachine {
     @Override public void actionDec()          { timeModel.decRuntime(); actionUpdateView(); }
     @Override public void actionResetTicks()   { timeModel.resetTicks(); }
     @Override public void actionIncTicks()     { timeModel.incTicks(); }
+    //restarting makes next tick arrive 1 sec later
     @Override public void actionRestartClock() { clockModel.stop(); clockModel.start(); }
+    // sound played by adapter
     @Override public void actionBeep()         { listener.onBeep(); }
     @Override public int  getTime()            { return timeModel.getRuntime(); }
     @Override public int  getTicks()           { return timeModel.getTicks(); }

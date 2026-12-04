@@ -2,6 +2,8 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.state;
 
 import edu.luc.etl.cs313.android.simplestopwatch.R;
 
+// timer is stopped: time is 0 and clock off
+// button click starts incrementing
 class StoppedState implements StopwatchState {
 
     public StoppedState(final StopwatchSMStateView sm) {
@@ -12,15 +14,15 @@ class StoppedState implements StopwatchState {
 
     @Override
     public void onButtonClick() {
-        sm.actionInc();
-        sm.actionResetTicks();
-        sm.actionStart();
+        sm.actionInc(); // first click, time becomes 1
+        sm.actionResetTicks(); // start counting 3 sec timeout from 0
+        sm.actionStart(); // start clock so ticks can be counted
         sm.toIncrementingState();
     }
 
     @Override
     public void onTick() {
-        throw new UnsupportedOperationException("onTick");
+        // the clock is off while stopped, so ticks are ignored
     }
 
     @Override

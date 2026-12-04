@@ -24,6 +24,10 @@ import java.io.IOException;
  * A thin adapter component for the stopwatch.
  *
  * @author laufer
+ *
+ * Forwards button clicks from layout to the model
+ * Applies model's updates (time, state name, beep) to the screen
+ *
  */
 public class StopwatchAdapter extends Activity implements StopwatchModelListener {
 
@@ -41,11 +45,8 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // inject dependency on view so this adapter receives UI events
         setContentView(R.layout.activity_main);
-        // inject dependency on model into this so model receives UI events
         this.setModel(new ConcreteStopwatchModelFacade());
-        // inject dependency on this into model to register for UI updates
         model.setModelListener(this);
     }
 
@@ -61,14 +62,12 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
         model.start();
     }
 
-    // TODO remaining lifecycle methods
-
     /**
      * Updates the seconds and minutes in the UI.
-     * @param time
+     * @param time: remaining time in seconds (0-99)
      */
+    //Shows remaining time on the display as exactly 2 digits
     public void onTimeUpdate(final int time) {
-        // UI adapter responsibility to schedule incoming events on UI thread
         runOnUiThread(() -> {
             final TextView display = findViewById(R.id.timeDisplay);
             display.setText(String.format(Locale.getDefault(), "%02d", time));
@@ -80,7 +79,8 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
      * @param stateId
      */
     public void onStateUpdate(final int stateId) {
-        // UI adapter responsibility to schedule incoming events on UI thread
+        //Called by the button's onClick attribute in activity_main.xml.
+        // What the click does (increment, cancel, or stop alarm) is decided by the model's current state
         runOnUiThread(() -> {
             final TextView stateName = findViewById(R.id.stateName);
             stateName.setText(getString(stateId));
@@ -91,12 +91,14 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
     public void onStartStop(final View view) {
         model.onButtonClick();
     }
-
+    // plays one beep, this is called for the timeout beep\
+    // and once per tick when alarm is sounding, making the alarm a series of beeps
     @Override
     public void onBeep() {
         runOnUiThread(this::playDefaultNotification);
     }
 
+    //plays device's default notification sound once
     protected void playDefaultNotification() {
         final Uri defaultRingtoneUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
         final MediaPlayer mediaPlayer = new MediaPlayer();
@@ -108,6 +110,7 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build());
             mediaPlayer.prepare();
+            //free the player when the sound ends so beeps don't "pile up"
             mediaPlayer.setOnCompletionListener(MediaPlayer::release);
             mediaPlayer.start();
         } catch (final IOException ex) {

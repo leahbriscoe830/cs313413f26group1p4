@@ -2,6 +2,9 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.state;
 
 import edu.luc.etl.cs313.android.simplestopwatch.R;
 
+// timer counts down 1 sec per tick
+// a click cancels
+// reaching 0 starts the alarm
 class RunningState implements StopwatchState {
 
     public RunningState(final StopwatchSMStateView sm) {
@@ -12,8 +15,8 @@ class RunningState implements StopwatchState {
 
     @Override
     public void onButtonClick() {
-        sm.actionStop();
-        sm.actionReset();
+        sm.actionStop(); // cancel, stop clock
+        sm.actionReset(); // set time back to 0
         sm.toStoppedState();
     }
 
@@ -22,7 +25,7 @@ class RunningState implements StopwatchState {
         if (sm.getTime() > 1) {
             sm.actionDec();
         }
-        // else: time == 1 -> Alarm (partner's branch)
+        // else: time == 1 -> Alarm
     }
 
     @Override

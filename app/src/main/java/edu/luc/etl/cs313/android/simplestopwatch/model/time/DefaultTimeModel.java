@@ -7,9 +7,9 @@ import static edu.luc.etl.cs313.android.simplestopwatch.common.Constants.*;
  */
 public class DefaultTimeModel implements TimeModel {
 
-    private int runningTime = 0;
+    private int runningTime = 0; // remaining secs shown on display
 
-    private int tickCount = 0;
+    private int tickCount = 0; // ticks since last click (used for 3 sec timeout
 
     @Override
     public void resetRuntime() {
@@ -22,7 +22,7 @@ public class DefaultTimeModel implements TimeModel {
     }
 
     @Override
-    public void decRuntime() {}
+    public void decRuntime() { runningTime--; }
 
     @Override
     public int getRuntime() {

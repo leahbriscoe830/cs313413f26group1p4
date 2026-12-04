@@ -8,27 +8,27 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.state;
  */
 interface StopwatchSMStateView {
 
-    // transitions
-    void toRunningState();
-    void toStoppedState();
-    void toAlarmingState();
-    void toIncrementingState();
+    // transitions: move state machine to another state
+    void toRunningState(); // counting down
+    void toStoppedState(); // time is 0, clock off
+    void toAlarmingState(); // time reached 0, beeping
+    void toIncrementingState(); // user is incrementing seconds
 
-    // actions
+    // actions: what the state asks the state machine to do
     void actionInit();
     void actionReset();
-    void actionInc();
-    void actionDec();
-    void actionResetTicks();
-    void actionIncTicks();
-    void actionStart();
-    void actionStop();
-    void actionRestartClock();
-    void actionBeep();
-    boolean isTimerZero();
+    void actionInc(); // add 1 second and update display
+    void actionDec(); // subtract 1 second and update display
+    void actionResetTicks(); // set tick counter to 0 (restarts 3 sec timeout)
+    void actionIncTicks(); // count +1 clock tick
+    void actionStart(); // start 1 sec clock
+    void actionStop(); // stop clock
+    void actionRestartClock(); // stop and start clock, next tick is 1 sec away
+    void actionBeep(); // adapter plays one beep
+    boolean isTimerZero(); // True if remaining time is 0
     void actionUpdateView();
-    int getTime();
-    int getTicks();
+    int getTime(); // remaining time in secs
+    int getTicks(); // ticks counted since last button click
 
     // state-dependent UI updates
     void updateUIRuntime();

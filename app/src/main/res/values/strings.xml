@@ -6,9 +6,8 @@
     <string name="title_activity_main">Loyola CS 313/413 Stopwatch</string>
 
     <!-- view strings -->
-<!--    <string name="startStop">Start/Stop</string>-->
-<!--    <string name="resetLap">Reset/Lap</string>-->
     <string name="button">Click</string>
+    <!-- text shown in the display before the first update -->
     <string name="time">00</string>
 
     <!-- model state display names -->

@@ -8,7 +8,10 @@ package edu.luc.etl.cs313.android.simplestopwatch.common;
  * @author laufer
  */
 public interface StopwatchModelListener {
+    // called when the displayed time changes
     void onTimeUpdate(int timeValue);
+    // called when the state changes
     void onStateUpdate(int stateId);
+    //called when a beep should be played
     void onBeep();
 }
