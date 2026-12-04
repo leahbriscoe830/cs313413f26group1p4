@@ -11,15 +11,23 @@ interface StopwatchSMStateView {
     // transitions
     void toRunningState();
     void toStoppedState();
+    void toAlarmingState();
+    void toLapRunningState();
+    void toLapStoppedState();
 
     // actions
     void actionInit();
     void actionReset();
     void actionStart();
     void actionStop();
+    void actionLap();
     void actionInc();
+    void actionDec();
+    void actionAlarm();
+    boolean isTimerZero();
     void actionUpdateView();
 
     // state-dependent UI updates
     void updateUIRuntime();
+    void updateUILaptime();
 }
