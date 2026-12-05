@@ -25,7 +25,6 @@ interface StopwatchSMStateView {
     void actionStop(); // stop clock
     void actionRestartClock(); // stop and start clock, next tick is 1 sec away
     void actionBeep(); // adapter plays one beep
-    boolean isTimerZero(); // True if remaining time is 0
     void actionUpdateView();
     int getTime(); // remaining time in secs
     int getTicks(); // ticks counted since last button click

@@ -9,17 +9,16 @@ class AlarmingState implements StopwatchState {
     public AlarmingState(final StopwatchSMStateView sm) { this.sm = sm; }
 
     @Override
-    public void onStartStop() {
-        sm.actionReset();
+    public void onButtonClick() {
+        sm.actionReset(); // set time back to 0
+        sm.actionResetTicks();
+        sm.actionRestartClock();
         sm.toStoppedState();
     }
 
     @Override
-    public void onLapReset() {
-    }
-
-    @Override
     public void onTick() {
+        sm.actionBeep();
     }
 
     @Override
