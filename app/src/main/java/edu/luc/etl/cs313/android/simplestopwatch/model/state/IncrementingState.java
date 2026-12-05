@@ -20,6 +20,7 @@ class IncrementingState implements StopwatchState {
         if (sm.getTime() < MAX_TIME - 1) {
             sm.actionInc();
             sm.actionResetTicks(); // click to restart timeout
+            sm.actionRestartClock(); // next tick is exatly 1 sec after this click
         } else {
             sm.actionInc(); // time is now 99
             sm.actionBeep();
