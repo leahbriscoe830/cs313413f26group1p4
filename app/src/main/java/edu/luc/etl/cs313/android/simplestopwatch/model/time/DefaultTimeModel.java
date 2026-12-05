@@ -17,12 +17,10 @@ public class DefaultTimeModel implements TimeModel {
     }
 
     @Override
-    public void incRuntime() {
-        runningTime = (runningTime + SEC_PER_TICK) % SEC_PER_HOUR;
-    }
+    public void incRuntime() { if (runningTime < MAX_TIME) runningTime += SEC_PER_TICK; }
 
     @Override
-    public void decRuntime() { runningTime--; }
+    public void decRuntime() { if (runningTime > 0) runningTime -= SEC_PER_TICK; }
 
     @Override
     public int getRuntime() {
