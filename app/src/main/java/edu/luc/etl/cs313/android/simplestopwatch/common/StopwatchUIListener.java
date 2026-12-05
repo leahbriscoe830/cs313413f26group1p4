@@ -6,5 +6,6 @@ package edu.luc.etl.cs313.android.simplestopwatch.common;
  * @author laufer
  */
 public interface StopwatchUIListener {
-    void onButtonClick();
+    void onButtonClick(); // listens for user activity (the button being clicked)
+                          // functionality depends on the state
 }

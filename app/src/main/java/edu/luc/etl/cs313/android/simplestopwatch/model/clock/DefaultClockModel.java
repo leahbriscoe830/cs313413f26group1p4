@@ -10,7 +10,6 @@ import java.util.TimerTask;
  */
 public class DefaultClockModel implements ClockModel {
 
-    // TODO make accurate by keeping track of partial seconds when canceled etc.
 
     private Timer timer;
 
@@ -37,5 +36,5 @@ public class DefaultClockModel implements ClockModel {
     @Override
     public void stop() {
         timer.cancel();
-    }
+    } // stops the current timer to reset the clock model after each run
 }
