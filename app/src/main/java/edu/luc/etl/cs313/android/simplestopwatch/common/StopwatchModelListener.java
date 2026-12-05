@@ -8,7 +8,12 @@ package edu.luc.etl.cs313.android.simplestopwatch.common;
  * @author laufer
  */
 public interface StopwatchModelListener {
-    // called when the displayed time changes
+    /**
+     * Called when the displayed time changes.
+     *
+     * @param timeValue the remaining time in seconds (0 to 99)
+     */
+
     void onTimeUpdate(int timeValue);
     // called when the state changes
     void onStateUpdate(int stateId);
