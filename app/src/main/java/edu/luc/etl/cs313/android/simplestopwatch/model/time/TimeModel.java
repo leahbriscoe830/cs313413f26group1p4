@@ -2,16 +2,24 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.time;
 
 /**
  * The passive data model of the stopwatch.
- * It does not emit any events.
+ * Stores the two extended state variables of the state machine, the remaining time and tick count,
+ * and does not emit any events.
  *
  * @author laufer
  */
 public interface TimeModel {
-    void resetRuntime(); // set remaining time to 0
-    void incRuntime(); // add 1 sec
-    void decRuntime(); // subtract 1 sec
-    int getRuntime(); // remaining time in secs
-    void resetTicks(); // set tick counter to 0
-    void incTicks(); // add 1 tick
-    int getTicks(); // ticks since last button click
+    /** sets remaining time to 0 */
+    void resetRuntime();
+    /** adds 1 sec to remaining time */
+    void incRuntime();
+    /** subtracts 1 sec from the remaining time */
+    void decRuntime();
+    /** @return remaining time in secs */
+    int getRuntime();
+    /** sets tick counter to 0 */
+    void resetTicks();
+    /** adds 1 tick */
+    void incTicks();
+    /** @return number of ticks since last button click */
+    int getTicks();
 }

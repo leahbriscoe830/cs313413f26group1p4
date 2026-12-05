@@ -62,10 +62,10 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
     }
 
     /**
-     * Updates the seconds and minutes in the UI.
-     * @param time: remaining time in seconds (0-99)
+     * Shows remaining time as exactly 2 digits.
+     *
+     * @param time the remaining time in seconds (0-99)
      */
-    //Shows remaining time on the display as exactly 2 digits
     public void onTimeUpdate(final int time) {
         runOnUiThread(() -> {
             final TextView display = findViewById(R.id.timeDisplay);
@@ -74,8 +74,9 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
     }
 
     /**
-     * Updates the state name in the UI.
-     * @param stateId
+     * Shows the name of the current state above the display.
+     *
+     * @param stateId the string resource id of the state's name
      */
     public void onStateUpdate(final int stateId) {
         //Called by the button's onClick attribute in activity_main.xml.
@@ -86,18 +87,27 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
         });
     }
 
-    // forward event listener methods to the model
+    /** Handles clicks on the button
+     * What the click does is decided by the model's current state.
+     * @param view the click button
+     */
     public void onStartStop(final View view) {
         model.onButtonClick();
     }
-    // plays one beep, this is called for the timeout beep\
-    // and once per tick when alarm is sounding, making the alarm a series of beeps
+
+    /**
+     * Plays exactly one beep.
+     * Called for the timeout beep,
+     * and once per tick when alarm is sounding, making the alarm a series of beeps
+     */
     @Override
     public void onBeep() {
         runOnUiThread(this::playDefaultNotification);
     }
 
-    //plays device's default notification sound once
+    /**
+     * plays device's default notification sound once
+     */
     protected void playDefaultNotification() {
         final Uri defaultRingtoneUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
         final MediaPlayer mediaPlayer = new MediaPlayer();

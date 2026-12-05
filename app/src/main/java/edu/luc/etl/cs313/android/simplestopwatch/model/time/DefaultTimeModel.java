@@ -3,7 +3,7 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.time;
 import static edu.luc.etl.cs313.android.simplestopwatch.common.Constants.*;
 
 /**
- * An implementation of the stopwatch data model.
+ * An implementation of the timer's data model.
  */
 public class DefaultTimeModel implements TimeModel {
 

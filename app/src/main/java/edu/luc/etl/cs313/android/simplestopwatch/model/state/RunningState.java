@@ -2,9 +2,12 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.state;
 
 import edu.luc.etl.cs313.android.simplestopwatch.R;
 
-// timer counts down 1 sec per tick
-// a click cancels
-// reaching 0 starts the alarm
+/**
+ * The timer counts down, and the clock is on.
+ * Each tick subtracts 1 second while there is more than 1 second remaining.
+ * A tick at time == 1 brings the time to 0, beeps once, and moves to AlarmingState.
+ * A button click stops the clock, resets time to 0 and machine moves to StoppedState
+ */
 class RunningState implements StopwatchState {
 
     public RunningState(final StopwatchSMStateView sm) {

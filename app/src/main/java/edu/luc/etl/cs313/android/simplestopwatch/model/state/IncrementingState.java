@@ -3,9 +3,14 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.state;
 import edu.luc.etl.cs313.android.simplestopwatch.R;
 import static edu.luc.etl.cs313.android.simplestopwatch.common.Constants.*;
 
-// user is adding seconds
-// after 3 ticks/secs with no click OR time reaches 99,
-// timer beeps once and starts running
+/**
+ * User is adding seconds, and the clock is on.
+ * A button click while time < 98 adds 1 second, resets tick count, and 3-second
+ * timeout counts from this
+ * A click at time = 98 brings time to maximum of 99, so it beeps
+ * and restarts the clock at moves to RunningState.
+ * The third tick without a click beeps once and moves to RunningState without changing the display.
+ */
 class IncrementingState implements StopwatchState {
 
     public IncrementingState(final StopwatchSMStateView sm) {

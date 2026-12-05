@@ -2,8 +2,11 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.state;
 
 import edu.luc.etl.cs313.android.simplestopwatch.R;
 
-// timer is stopped: time is 0 and clock off
-// button click starts incrementing
+/**
+ * Remaining time is 0 and clock is off.
+ * Button click adds the first second, resets the tick count,
+ * starts the clock, and moves to IncrementingState.
+ */
 class StoppedState implements StopwatchState {
 
     public StoppedState(final StopwatchSMStateView sm) {
