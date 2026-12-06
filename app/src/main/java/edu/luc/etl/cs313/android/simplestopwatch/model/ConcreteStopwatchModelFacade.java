@@ -42,4 +42,7 @@ public class ConcreteStopwatchModelFacade implements StopwatchModelFacade {
     public void onButtonClick() {
         stateMachine.onButtonClick();
     }
+
+    @Override
+    public void onTimeEntered(int seconds) {}
 }
