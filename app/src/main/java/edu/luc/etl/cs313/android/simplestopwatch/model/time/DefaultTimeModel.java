@@ -17,6 +17,11 @@ public class DefaultTimeModel implements TimeModel {
     }
 
     @Override
+    public void setRuntime(final int time) {
+        runningTime = Math.max(0, Math.min(MAX_TIME, time));
+    }
+
+    @Override
     public void incRuntime() { if (runningTime < MAX_TIME) runningTime += SEC_PER_TICK; }
 
     @Override

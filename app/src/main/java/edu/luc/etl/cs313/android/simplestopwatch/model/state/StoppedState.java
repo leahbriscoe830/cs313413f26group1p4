@@ -24,6 +24,16 @@ class StoppedState implements StopwatchState {
     }
 
     @Override
+    public void onTimeEntered(final int seconds) {
+        if (seconds > 0) {
+            sm.actionSetTime(seconds);
+            sm.actionResetTicks();
+            sm.actionStart();
+            sm.toRunningState();
+        }
+    }
+
+    @Override
     public void onTick() {
         // the clock is off while stopped, so ticks are ignored
     }

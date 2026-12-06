@@ -37,4 +37,6 @@ public class StopwatchActivityRobolectric extends AbstractStopwatchActivityTest 
         // Robolectric requires us to run the scheduled tasks explicitly!
         org.robolectric.shadows.ShadowLooper.runUiThreadTasks();
     }
+
+
 }

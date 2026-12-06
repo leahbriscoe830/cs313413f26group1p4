@@ -10,6 +10,8 @@ package edu.luc.etl.cs313.android.simplestopwatch.model.time;
 public interface TimeModel {
     /** sets remaining time to 0 */
     void resetRuntime();
+    /** sets remaining time to seconds */
+    void setRuntime(int time);
     /** adds 1 sec to remaining time */
     void incRuntime();
     /** subtracts 1 sec from the remaining time */

@@ -14,4 +14,9 @@ public interface StopwatchUIListener {
      * What the click does depends on the current state.
      */
     void onButtonClick();
+
+    /**
+     * Called when the user enters a 2-digit time while stopped.
+     */
+    void onTimeEntered(int seconds);
 }

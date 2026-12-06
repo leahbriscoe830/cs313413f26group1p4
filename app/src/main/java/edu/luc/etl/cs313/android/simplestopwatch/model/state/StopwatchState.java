@@ -11,4 +11,9 @@ import edu.luc.etl.cs313.android.simplestopwatch.model.clock.TickListener;
 interface StopwatchState extends StopwatchUIListener, TickListener {
     void updateView();
     int getId();
+
+    @Override
+    default void onTimeEntered(int seconds) {
+        //ignored unless handled by the active state
+    }
 }

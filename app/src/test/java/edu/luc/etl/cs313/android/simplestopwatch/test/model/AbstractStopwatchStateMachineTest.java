@@ -119,6 +119,19 @@ public abstract class AbstractStopwatchStateMachineTest {
     }
 
     /**
+     * Verifies setting a custom time
+     */
+    @Test
+    public void testScenarioSetTime() {
+        assertTimeEquals(0);
+        assertFalse(dependency.isStarted());
+        model.onTimeEntered(15);
+        assertTimeEquals(15);
+        onTickRepeat(5);
+        assertTimeEquals(20);
+    }
+
+    /**
      * Sends the given number of tick events to the model.
      *
      *  @param n the number of tick events
@@ -192,6 +205,11 @@ class UnifiedMockDependency implements TimeModel, ClockModel, StopwatchModelList
     @Override
     public void resetRuntime() {
         runningTime = 0;
+    }
+
+    @Override
+    public void setRuntime(final int time) {
+        runningTime = time;
     }
 
     @Override

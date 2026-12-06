@@ -86,4 +86,22 @@ public abstract class AbstractTimeModelTest {
         assertEquals(rt + 10, model.getRuntime());
         assertEquals(rt + 5, model.getLaptime());
     }
+
+    /**
+     * Verifies that setRuntime updates runtime
+     */
+    @Test
+    public void testSetRuntime() {
+        model.setRuntime(42);
+        assertEquals(42, model.getRuntime());
+
+        model.setRuntime(0);
+        assertEquals(0, model.getRuntime());
+
+        model.setRuntime(-5);
+        assertEquals(0, model.getRuntime());
+
+        model.setRuntime(999);
+        assertEquals(99, model.getRuntime());
+    }
 }

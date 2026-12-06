@@ -2,8 +2,11 @@ package edu.luc.etl.cs313.android.simplestopwatch.android;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.view.inputmethod.EditorInfo;
+import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import java.util.Locale;
@@ -37,6 +40,8 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
      */
     private StopwatchModelFacade model;
 
+    private boolean isStopped = true;
+
     protected void setModel(final StopwatchModelFacade model) {
         this.model = model;
     }
@@ -47,6 +52,17 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
         setContentView(R.layout.activity_main);
         this.setModel(new ConcreteStopwatchModelFacade());
         model.setModelListener(this);
+
+        final EditText timeInput = findViewById(R.id.timeInput);
+        timeInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE
+                    || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == KeyEvent.ACTION_DOWN)) {
+                submitTypedTime(timeInput);
+                return true;
+            }
+            return false;
+        });
     }
 
     @Override
@@ -84,6 +100,13 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
         runOnUiThread(() -> {
             final TextView stateName = findViewById(R.id.stateName);
             stateName.setText(getString(stateId));
+            final EditText timeInput = findViewById(R.id.timeInput);
+            final boolean stopped = getString(stateId).equalsIgnoreCase("Stopped");
+            isStopped = stopped;
+            timeInput.setEnabled(stopped);
+            if (!stopped) {
+                timeInput.setText("");
+            }
         });
     }
 
@@ -92,7 +115,21 @@ public class StopwatchAdapter extends Activity implements StopwatchModelListener
      * @param view the click button
      */
     public void onStartStop(final View view) {
-        model.onButtonClick();
+        final EditText timeInput = findViewById(R.id.timeInput);
+        if (isStopped && timeInput != null && timeInput.getText().length() > 0) {
+            submitTypedTime(timeInput);
+        } else {
+            model.onButtonClick();
+        }
+    }
+
+    private void submitTypedTime(final EditText timeInput) {
+        final String raw = timeInput.getText().toString().trim();
+        if (!raw.isEmpty()) {
+            final int seconds = Integer.parseInt(raw);
+            timeInput.setText("");
+            model.onTimeEntered(seconds);
+        }
     }
 
     /**

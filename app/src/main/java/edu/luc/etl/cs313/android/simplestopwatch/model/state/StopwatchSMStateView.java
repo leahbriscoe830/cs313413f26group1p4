@@ -29,6 +29,8 @@ interface StopwatchSMStateView {
     void actionInc();
     /** subtract 1 second from remaining time and update display */
     void actionDec();
+    /** sets remaining time in seconds and updates display */
+    void actionSetTime(int seconds);
     /** set tick counter to 0 (restarts 3 sec timeout) */
     void actionResetTicks();
     /** count +1 clock tick */

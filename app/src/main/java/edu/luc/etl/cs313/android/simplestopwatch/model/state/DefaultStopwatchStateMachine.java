@@ -41,6 +41,8 @@ public class DefaultStopwatchStateMachine implements StopwatchStateMachine {
 
     @Override public synchronized void onButtonClick() { state.onButtonClick(); }
 
+    @Override public synchronized void onTimeEntered(final int seconds) { state.onTimeEntered(seconds); }
+
     @Override public void updateUIRuntime() { listener.onTimeUpdate(timeModel.getRuntime()); }
 
     // known states
@@ -64,6 +66,7 @@ public class DefaultStopwatchStateMachine implements StopwatchStateMachine {
     @Override public void actionUpdateView() { state.updateView(); }
     @Override public void actionReset()        { timeModel.resetRuntime(); timeModel.resetTicks(); actionUpdateView(); }
     @Override public void actionDec()          { timeModel.decRuntime(); actionUpdateView(); }
+    @Override public void actionSetTime(final int seconds) { timeModel.setRuntime(seconds); actionUpdateView(); }
     @Override public void actionResetTicks()   { timeModel.resetTicks(); }
     @Override public void actionIncTicks()     { timeModel.incTicks(); }
     //restarting makes next tick arrive 1 sec later
